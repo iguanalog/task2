@@ -1,0 +1,59 @@
+/* Modernized styles adapted from the original page for a clean responsive layout */
+:root{
+  --blue:#011f5b;
+  --light-blue:#e1e8f3;
+  --accent:#990000;
+  --muted:#6e83ad;
+}
+.modern-wrap{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:linear-gradient(180deg, #f7f9fc 0%, #ffffff 100%);
+  color:#111;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+.modern-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 28px;
+  background:var(--blue);
+  color:white;
+}
+.modern-header .brand{font-weight:700}
+.top-links a{color:#dfe8ff;margin-left:14px;text-decoration:none}
+.modern-grid{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:20px;
+  width:100%;
+  padding:28px;
+  box-sizing:border-box;
+}
+.modern-sidebar{
+  background:var(--light-blue);
+  padding:18px;
+  border-radius:8px;
+  box-shadow:0 6px 18px rgba(10,20,40,0.06);
+}
+.modern-sidebar .logo{width:100%;max-width:160px;margin-bottom:12px}
+.modern-sidebar h4{margin:6px 0 8px;color:var(--blue)}
+.muted{color:var(--muted)}
+.sidebar-list{padding-left:18px;margin-top:10px}
+.sidebar-list li{margin:8px 0}
+.sidebar-list a{text-decoration:none;color:var(--blue)}
+.modern-main{display:flex;gap:20px;align-items:flex-start}
+.card{background:white;padding:22px;border-radius:10px;flex:1;box-shadow:0 10px 30px rgba(20,30,80,0.06)}
+.card h1{margin-top:0;color:var(--blue)}
+.card h3{color:var(--accent)}
+.contact-card{width:260px;background:linear-gradient(180deg,#fff,#fafafa);padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(20,30,80,0.04)}
+.contact-card strong{display:block;margin-bottom:6px}
+.modern-footer{margin-top:auto;padding:18px 28px;background:var(--blue);color:white;display:flex;justify-content:space-between;align-items:center}
+.modern-footer a{color:#dfe8ff;margin-left:12px}
+
+@media (max-width:900px){
+  .modern-grid{grid-template-columns:1fr;}
+  .modern-main{flex-direction:column}
+  .contact-card{width:100%}
+}

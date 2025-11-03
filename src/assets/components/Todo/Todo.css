@@ -1,0 +1,24 @@
+.todo-wrap{
+  background: #0b1220; /* dark card */
+  border-radius: 8px;
+  padding: 14px;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.6);
+  color: #e6eef8;
+}
+.todo-wrap h3{margin:0 0 8px 0;color:#cfe6ff}
+.todo-form{display:flex;gap:8px;margin-bottom:12px}
+.todo-input{flex:1;padding:8px;border-radius:6px;border:1px solid #233044;background:#071025;color:#e6eef8}
+.todo-input::placeholder{color:#6b7a89}
+.todo-input:focus{outline:2px solid rgba(37,99,235,0.18);box-shadow:0 0 0 3px rgba(37,99,235,0.06)}
+.todo-add{background:#1d4ed8;color:white;border:none;padding:8px 12px;border-radius:6px;cursor:pointer}
+.todo-add:hover{background:#2563eb}
+.todo-list{list-style:none;padding:0;margin:0}
+.todo-item{display:flex;align-items:center;justify-content:space-between;padding:8px;border-radius:6px}
+.todo-item:not(:last-child){border-bottom:1px solid rgba(255,255,255,0.04)}
+.todo-item label{display:flex;align-items:center;gap:10px;cursor:pointer}
+.todo-text{max-width:560px;word-break:break-word;color:#dbe9ff}
+.todo-delete{background:transparent;border:0;color:#ff6b6b;font-weight:700;cursor:pointer}
+.todo-delete:hover{color:#ff4b4b}
+.todo-item.completed .todo-text{text-decoration:line-through;color:#6b7280}
+.todo-empty{color:#6b7a89;padding:8px}
+

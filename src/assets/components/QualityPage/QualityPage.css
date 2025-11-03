@@ -1,0 +1,117 @@
+:root{
+  --blue:#011f5b;
+  --light-blue:#e1e8f3;
+  --accent:#990000;
+  --muted:#6e83ad;
+}
+.qp-wrap{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  /* let the page background (body / :root var) show through */
+  background: transparent;
+  color:#111;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+.qp-container{
+  max-width: 1400px; /* larger page */
+  margin: 28px auto;
+  background: transparent; /* match page background */
+  border-radius: 20px; /* more rounded */
+  padding: 22px;
+  box-shadow: 0 14px 40px rgba(16,30,60,0.06);
+  border: 1px solid rgba(16,30,60,0.04); /* subtle edge so container reads on the page */
+}
+.qp-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 28px;
+  background:var(--blue);
+  color:white;
+  border-radius: 12px;
+}
+.qp-brand{display:flex;align-items:center;gap:12px}
+.qp-logo{width:160px;max-width:40%}
+.qp-title{font-weight:700}
+.qp-nav a{color:#dfe8ff;margin-left:14px;text-decoration:none}
+.qp-grid{
+  display:grid;
+  grid-template-columns:320px 1fr;
+  gap:28px;
+  width:100%;
+  padding:28px;
+  box-sizing:border-box;
+}
+/* when the sidebar is collapsed, hide it and let content take full width */
+.qp-grid.sidebar-collapsed{
+  grid-template-columns: 80px 1fr; /* small area for toggle */
+}
+.qp-sidebar{
+  background:var(--light-blue);
+  padding:20px;
+  border-radius:16px; /* more rounded */
+  box-shadow:0 10px 26px rgba(10,20,40,0.06);
+
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between; /* push contact block to the bottom */
+  align-items:stretch;
+  min-height:160px;
+}
+.qp-sidebar.collapsed{ padding:8px; width:80px; overflow:visible }
+.qp-sidebar.collapsed .qp-sidebar-list{ display:none }
+.qp-sidebar .qp-toggle{ background:transparent;border:0;color:var(--blue);font-size:18px;cursor:pointer }
+.qp-sidebar .qp-toggle:focus{outline:2px solid rgba(1,31,91,0.16);border-radius:6px;padding:2px}
+.qp-sidebar h4{margin:6px 0 8px;color:var(--blue)}
+.qp-muted{color:var(--muted)}
+.qp-sidebar-list{padding-left:0;margin-top:10px}
+.qp-sidebar-list li{margin:8px 0;list-style:none}
+.qp-sidebar-list a{text-decoration:none;color:var(--blue)}
+
+.qp-sidebar-bottom{display:flex;gap:16px;align-items:center;margin-top:14px;padding-top:10px;border-top:1px dashed rgba(16,30,60,0.03)}
+.qp-sidebar-bottom .qp-sunburst{width:96px;height:96px;object-fit:cover;border-radius:10px;flex-shrink:0;box-shadow:0 8px 22px rgba(10,20,40,0.06)}
+.qp-contact-meta{font-size:14px;color:var(--blue);line-height:1.25}
+.qp-contact-meta p{margin:6px 0;color:var(--muted);font-size:13px}
+.qp-main{display:flex;gap:20px;align-items:flex-start}
+.qp-card{background:white;padding:28px;border-radius:18px;flex:1;box-shadow:0 12px 36px rgba(20,30,80,0.06)}
+.qp-card h1{margin-top:0;color:var(--blue)}
+.qp-card h3{color:var(--accent)}
+.qp-card ul{list-style:none;padding-left:0}
+.qp-card ul li{margin:8px 0}
+.qp-sections{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.qp-section{background:#fff;border:1px solid rgba(16,30,60,0.04);border-radius:12px;padding:16px;flex:1 1 320px;min-width:240px;box-shadow:0 6px 18px rgba(10,20,40,0.04)}
+.qp-section h3{margin-top:0}
+.qp-contact{width:300px;background:linear-gradient(180deg,#fff,#fafafa);padding:18px;border-radius:16px;box-shadow:0 8px 22px rgba(20,30,80,0.04)}
+.qp-sunburst{width:100%;border-radius:10px;margin-bottom:10px}
+.qp-footer{margin-top:22px;padding:18px 28px;background:transparent;color:#586b7a;display:flex;justify-content:space-between;align-items:center}
+.qp-footer a{color:#586b7a;margin-left:12px}
+
+@media (max-width:900px){
+  .qp-grid{grid-template-columns:1fr;}
+  .qp-main{flex-direction:column}
+  .qp-contact{width:100%}
+}
+
+@media (max-width:600px){
+  .qp-sections{display:block}
+  .qp-section{margin-bottom:12px;padding:12px;border-radius:10px}
+}
+
+@media (max-width:600px){
+  .qp-container{ margin:12px; padding:12px; border-radius:12px }
+  .qp-header{ flex-direction:column; align-items:flex-start; gap:12px; padding:12px }
+  .qp-logo{ width:120px }
+  .qp-grid{ grid-template-columns:1fr; padding:12px; gap:16px }
+  .qp-sidebar, .qp-contact, .qp-card{ padding:12px; border-radius:12px }
+  .qp-contact{ width:100% }
+  .qp-footer{ flex-direction:column; gap:8px; align-items:flex-start; padding:12px }
+}
+
+/* Mobile: make the sidebar contact block visually match popover descriptions */
+@media (max-width:600px){
+  .qp-sidebar-bottom{background:#fff;border-radius:10px;padding:12px;box-shadow:0 10px 30px rgba(10,20,40,0.08);margin-top:10px;border-top:none}
+  .qp-sidebar-bottom .qp-sunburst{width:56px;height:56px}
+  .qp-contact-meta{font-size:13px}
+  .qp-contact-meta p{color:var(--muted);margin:6px 0}
+}
