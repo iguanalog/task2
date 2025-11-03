@@ -1,7 +1,7 @@
 export function Content() {
   return (
     <article className="qp-card">
-      <h1>Serviciul „Asigurarea Calității” (S.A.C.)</h1>
+  <h1 className="qp-main-title">Serviciul „Asigurarea Calității” (S.A.C.)</h1>
       <div className="qp-sections">
         <section className="qp-section">
           <h3>Misiune</h3>

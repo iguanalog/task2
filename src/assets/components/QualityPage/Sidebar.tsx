@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react'
 import SideButton from '../SideButton/SideButton'
 import sunburst from '../../../../original/task2/task2/obj/img/Sunburst_2015.jpg'
 
@@ -6,54 +7,70 @@ interface SidebarProps {
 }
 
 export function Sidebar(_: SidebarProps) {
+  const [open, setOpen] = useState(false)
+
+  // close the mobile nav when resizing to large screens
+  useEffect(() => {
+    function onResize() {
+      if (window.innerWidth > 600) setOpen(false)
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
   return (
-    <aside className="qp-sidebar">
+    <aside className={`qp-sidebar ${open ? 'mobile-open' : 'mobile-collapsed'}`}>
+      <div className="qp-mobile-header">
+        <div className="qp-mobile-title">Meniu si Contact</div>
+        <button
+          className="qp-mobile-toggle"
+          aria-expanded={open}
+          aria-label={open ? 'Închide meniul' : 'Deschide meniul'}
+          onClick={() => setOpen(v => !v)}
+        >
+          {open ? '✕' : '☰'}
+        </button>
+      </div>
+
       <nav className="qp-sidebar-list">
         <SideButton label="Asigurarea calității" href="#asigurare" extra={
           <div>
-            <strong>Asigurarea calității</strong>
             <p style={{marginTop:6,marginBottom:0}}>Organizarea sistemului de management al calităţii la ULBS.</p>
           </div>
         } />
 
         <SideButton label="Documente directoare asigurarea calității" href="#documents-asigurare" extra={
           <div>
-            <strong>Documente directoare asigurarea calității</strong>
             <p style={{marginTop:6,marginBottom:0}}>Documentația suport a sistemului de management al calităţii la ULBS</p>
           </div>
         } />
 
         <SideButton label="Documente directoare control intern managerial" href="#documents-control" extra={
           <div>
-            <strong>Documente directoare control intern managerial</strong>
             <p style={{marginTop:6,marginBottom:0}}>Documentația suport a sistemului de control managerial la ULBS</p>
           </div>
         } />
 
         <SideButton label="Proceduri PCUe" href="#proc" extra={
           <div>
-            <strong>Proceduri PCUe</strong>
             <p style={{marginTop:6,marginBottom:0}}>Proceduri publice specifice.</p>
           </div>
         } />
 
         <SideButton label="Documente S.M." href="#smi" extra={
           <div>
-            <strong>Documente S.M.</strong>
             <p style={{marginTop:6,marginBottom:0}}>Ghiduri, Regulamente, Proceduri operaționale, Instrucțiuni de lucru.</p>
           </div>
         } />
 
         <SideButton label="Ranking ULBS" href="#ranking" extra={
           <div>
-            <strong>Ranking ULBS</strong>
             <p style={{marginTop:6,marginBottom:0}}>U-Multirank</p>
           </div>
         } />
 
         <SideButton label="Evaluare CD" href="#evaluare-cd" extra={
           <div>
-            <strong>Evaluare CD</strong>
             <p style={{marginTop:6,marginBottom:0}}>2020-2021</p>
           </div>
         } />

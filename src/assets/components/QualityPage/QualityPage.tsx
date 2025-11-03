@@ -19,11 +19,26 @@ export default function QualityPage() {
           </main>
         </div>
 
-        <footer className="qp-footer">
-          <div>Copyright © 1998-2025 Centrul de Comunicații — ULBS</div>
-          <div className="qp-small-links">
-            <a href="/ro/disclaimer/">Termeni de utilizare</a>
-            <a href="/ro/sitemap/">Sitemap</a>
+        <footer className="qp-footer" aria-label="Footer">
+          <div className="qp-footer-top">
+            <nav className="qp-footer-nav" aria-label="Footer links">
+              <a href="/ro/contact/">Informatii Contact ULBS</a>
+              <span className="qp-footer-sep">|</span>
+              <a href="/ro/sitemap/">Sitemap ULBS</a>
+              <span className="qp-footer-sep">|</span>
+              <a href="/ro/browser-requirements/">Cerinţe Browser</a>
+              <span className="qp-footer-sep">|</span>
+              <a href="mailto:webmaster@ulbs.ro">Pentru sugestii</a>
+            </nav>
+          </div>
+
+          <div className="qp-footer-bottom">
+            <div>
+              <a href="/ro/centrul-de-comunicatii/">Centrul de Comunicații</a>
+              <span className="qp-footer-sep">|</span>
+              <a href="/ro/termeni-de-utilizare/">Termeni de utilizare</a>
+              <span className="qp-footer-copyright">&nbsp;© 1998-2025</span>
+            </div>
           </div>
         </footer>
       </div>
